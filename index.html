@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин</title>
+    <link rel="stilesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <h3>Категории</h3>
+            <label><input type="checkbox" class="cat" value="Джинсы">Джинсы</label>
+            <label><input type="checkbox" class="cat" value="Футболка">Футболка</label>
+            <label><input type="checkbox" class="cat" value="Кофта">Кофта</label>
+
+            <input type="number" id="priceFrom" placeholder="От">
+            <input type="number" id="priceTo" placeholder="До">
+            <button id="applyFilter">Применить</button>
+        </div>
+
+        <div class="main">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Поиск">
+                <span>🔍</span>
+            </div>
+            <div class="products" id="productList"></div>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
