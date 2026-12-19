@@ -1,32 +1,56 @@
 const products = [
-    { name: "Джинсы", price: 3000, category: "Джинсы", img: "jeans.PNG" },
-    { name: "Футболка", price: 1500, category: "Футболка", img: "tshirt.PNG"},
-    { name: "Кофта", price: 2000, category: "Кофта", img: "sweater.PNG" }
+    { name: "Джинсы", category: "Джинсы", price: 5000, image: "jeans.PNG" },
+    { name: "Футболка", category: "Футболки", price: 2000, image: "tshirt.PNG" },
+    { name: "Свитер", category: "Кофты", price: 3500, image: "sweater.PNG" }
 ];
-const productList = document.getElementById('productList');
-const searchInput = document.getElementById('searchInput');
-const priceFrom = document.getElementById('priceFrom');
-const priceTo = document.getElementById('priceTo')
-const applyFilter = document.getElementById('applyFilter')
-const checkboxes = document.querySelectorAll('.cat');
 
-function showProducts(items) {
-    productList.innerHTML = '';
+function showProducts() {
 
-    if (items.lenght === 0) {
-        productList.innerHTML = '<p>Ничего не найдено</p>';
-        return;
-    }
-    items.forEach(item => {
-        const card = document.createElement('div');
-        card.className = 'card';
-        card.innerHTML = `
-        <div class="card-img">
-        <img src="${item.img}" alt="${item.name}">
-        </div>
-        <div class="card-title">${item.name}</div>
-        <div class="card-price">${item.price}p</div>
-        `;
-        productList.appendChild(card);
+    let result = products;
+    let text = document.getElementById("search").value.toLowerCase();
+
+    let from = document.getElementById("priceFrom").value;
+    let to = document.getElementById("priceTo").value;
+
+    let categories = document.querySelectorAll(".category");
+
+    let selected = [];
+
+    categories.forEach(function (item) {
+        if (item.checked) {
+            selected.push(item.value);
+        }
     });
+
+    result = result.filter(function (product) {
+
+        return product.name.toLowerCase().includes(text) &&
+            (selected.length == 0 || selected.includes(product.category)) &&
+            (from == "" || product.price >= from) &&
+            (to == "" || product.price <= to);
+    });
+
+    let block = document.getElementById("products");
+    block.innerHTML = "";
+
+    result.forEach(function (product) {
+        block.innerHTML += `
+            <div class="product">
+                <img src="${product.image}">
+                <h3>${product.name}</h3>
+                <p>${product.price} ₽</p>
+            </div>
+        `;
+    });
+
+    document.getElementById("empty").style.display =
+        result.length == 0 ? "block" : "none";
 }
+
+document.getElementById("search").addEventListener("input", showProducts);
+
+document.getElementById("filterButton").addEventListener("click", showProducts);
+
+document.querySelectorAll(".category").forEach(function (item) {
+    item.addEventListener("change", showProducts);
+});

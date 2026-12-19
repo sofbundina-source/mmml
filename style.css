@@ -1,0 +1,46 @@
+body {
+    font-family: Arial;
+}
+
+.container {
+    display: flex;
+}
+
+.sidebar {
+    width: 170px;
+    border: 1px solid black;
+    padding: 10px;
+}
+
+.sidebar label {
+    display: block;
+    margin: 10px;
+}
+
+.main {
+    margin-left: 20px;
+}
+
+#search {
+    width: 500px;
+    padding: 10px;
+}
+
+.products {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.product img {
+    width: 150px;
+    height: 130px;
+}
+
+button {
+    margin-top: 10px;
+}
+
+#empty {
+    display: none;
+}

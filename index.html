@@ -1,35 +1,54 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Магазин</title>
-    <link rel="stilesheet" href="style.css">
+    <title>Магазин одежды</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <div class="container">
         <div class="sidebar">
             <h3>Категории</h3>
-            <label><input type="checkbox" class="cat" value="Джинсы">Джинсы</label>
-            <label><input type="checkbox" class="cat" value="Футболка">Футболка</label>
-            <label><input type="checkbox" class="cat" value="Кофта">Кофта</label>
-
+            <label>
+                <input type="checkbox" class="category" value="Джинсы">
+                Джинсы
+            </label>
+            <label>
+                <input type="checkbox" class="category" value="Футболки">
+                Футболки
+            </label>
+            <label>
+                <input type="checkbox" class="category" value="Кофты">
+                Кофты
+            </label>
+            <h3>Цена</h3>
             <input type="number" id="priceFrom" placeholder="От">
             <input type="number" id="priceTo" placeholder="До">
-            <button id="applyFilter">Применить</button>
+            <button id="filterButton">Применить</button>
         </div>
-
         <div class="main">
-            <div class="search-box">
-                <input type="text" id="searchInput" placeholder="Поиск">
-                <span>🔍</span>
+            <input type="text" id="search" placeholder="Поиск...">
+            <div class="products" id="products">
+                <div class="product">
+                    <img src="jeans.PNG" alt="Джинсы">
+                    <h3>Джинсы</h3>
+                    <p>5000 ₽</p>
+                </div>
+                <div class="product">
+                    <img src="tshirt.PNG" alt="Футболка">
+                    <h3>Футболка</h3>
+                    <p>2000 ₽</p>
+                </div>
+                <div class="product">
+                    <img src="sweater.PNG" alt="Кофта">
+                    <h3>Кофта</h3>
+                    <p>3500 ₽</p>
+                </div>
             </div>
-            <div class="products" id="productList"></div>
+            <p id="empty">Товары не найдены</p>
         </div>
-
     </div>
     <script src="script.js"></script>
 </body>
